@@ -1,0 +1,756 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF7FA;
+    color: #d55593;
+
+    /* CSS GRID WITH NAMED AREAS */
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+
+    min-height: 100vh;
+}
+
+
+/* ================================
+   HEADER STYLING
+   ================================ */
+
+.site-header {
+    grid-area: header;
+    background-color: #ca0068;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 25px 30px;
+    border-bottom: 3px solid #E7A5BE;
+}
+
+.site-header h1 {
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+}
+
+.site-header p {
+    color: #F8DFE9;
+    font-size: 14px;
+    margin: 0 0 22px;
+}
+
+
+/* ================================
+   TOP NAVIGATION - FLEXBOX
+   ================================ */
+
+.top-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.top-nav li {
+    margin: 0;
+    padding: 0;
+}
+
+.top-nav a {
+    display: block;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.top-nav a:hover {
+    background-color: #f8a0c2;
+    color: #FFFFFF;
+}
+
+
+/* ================================
+   SIDEBAR STYLING
+   ================================ */
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: #f69fc5;
+    color: #FFFFFF;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    color: #FFE6F0;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar li {
+    margin-bottom: 12px;
+}
+
+.sidebar a {
+    display: block;
+    color: #FFF5F9;
+    text-decoration: none;
+    padding: 12px;
+    border-bottom: 1px solid #B9829B;
+    border-radius: 6px;
+    font-size: 14px;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: #B76E8A;
+    color: #FFFFFF;
+}
+
+
+/* ================================
+   MAIN CONTENT
+   ================================ */
+
+.main-content {
+    grid-area: main;
+    min-width: 0;
+    padding: 30px;
+    background-color: #FFF7FA;
+}
+
+.main-content h1 {
+    color: #d172a0;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.dashboard-subtitle {
+    color: #feb2db;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+
+/* ================================
+   FINANCIAL SECTION
+   ================================ */
+
+.financial-section {
+    background-color: #FFFFFF;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #F2D5E1;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 15px rgba(113, 60, 86, 0.06);
+}
+
+.financial-section h2 {
+    color: #ff8ec4;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: #98788A;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+
+/* ================================
+   SUMMARY CARDS - FLEXBOX
+   ================================ */
+
+.summary-cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.financial-card {
+    flex: 1 1 200px;
+    min-width: 0;
+
+    background-color: #FFF8FB;
+    border: 1px solid #F2D5E1;
+    border-left: 5px solid #B76E8A;
+    border-radius: 10px;
+    padding: 25px;
+
+    box-shadow: 0 3px 10px rgba(113, 60, 86, 0.06);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.financial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(113, 60, 86, 0.12);
+}
+
+.financial-card h3 {
+    color: #92546F;
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.financial-card .value {
+    color: #ff87c1;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.financial-card .value.profit {
+    color: #27765A;
+}
+
+.card-label {
+    color: #A18493;
+    font-size: 12px;
+}
+
+
+/* ================================
+   PERFORMANCE TABLE
+   ================================ */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#expenses-table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    margin: 0 auto;
+
+    box-shadow: 0 3px 10px rgba(113, 60, 86, 0.06);
+}
+
+/* TABLE HEADERS AND CELLS */
+
+#expenses-table th,
+#expenses-table td {
+    border: 1px solid #EED1DE;
+    padding: 14px 12px;
+    text-align: left;
+}
+
+/* SHADED TABLE HEADER */
+
+#expenses-table thead {
+    background-color: #fb8ebd;
+    color: #FFFFFF;
+}
+
+/* RIGHT-ALIGNED AMOUNTS */
+
+#expenses-table th:not(:first-child),
+#expenses-table td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ALTERNATING ROW COLORS */
+
+#expenses-table tbody tr {
+    background-color: #FFFFFF;
+}
+
+#expenses-table tbody tr:nth-child(even) {
+    background-color: #FFF0F6;
+}
+
+/* VARIANCE COLORS */
+
+#expenses-table .positive {
+    color: #ff8cb4;
+    font-weight: 600;
+}
+
+#expenses-table .negative {
+    color: #B33F62;
+    font-weight: 600;
+}
+
+/* TOTAL ROW */
+
+#expenses-table tbody tr.total-row {
+    background-color: #F8DFE9;
+    color: #ff91c6;
+    font-weight: bold;
+}
+
+#expenses-table .total-row th {
+    background-color: #F8DFE9;
+}
+
+/* ACCESSIBLE TABLE CAPTION */
+
+#expenses-table caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ================================
+   QUICK EXPENSE FORM
+   ================================ */
+
+.expense-form {
+    width: 100%;
+    max-width: 550px;
+    padding: 25px;
+
+    background-color: #FFF8FB;
+    border: 1px solid #F2D5E1;
+    border-radius: 10px;
+
+    box-shadow: 0 3px 10px rgba(113, 60, 86, 0.05);
+}
+
+.expense-form fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.expense-form legend {
+    color: #ff8cc3;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #ff92c1;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+
+/* ================================
+   FORM INPUTS
+   ================================ */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E6C2D1;
+    border-radius: 6px;
+
+    color: #ff88c2;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* INPUT FOCUS */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #E7A5BE;
+    outline-offset: 1px;
+    border-color: #ff98c0;
+}
+
+
+/* ================================
+   FORM BUTTONS - FLEXBOX
+   ================================ */
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.form-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.form-buttons button:hover {
+    transform: translateY(-2px);
+}
+
+.submit-btn {
+    background-color: #ff8ebf;
+}
+
+.submit-btn:hover {
+    background-color: #ff86c1;
+}
+
+.reset-btn {
+    background-color: #C391A8;
+}
+
+.reset-btn:hover {
+    background-color: #ffa8cf;
+}
+
+.form-note {
+    color: #ffc9e8;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* ================================
+   ADDITIONAL REPORT INFORMATION
+   ================================ */
+
+.information-panel {
+    display: none;
+    background-color: #FFFFFF;
+    border-left: 5px solid #fd97be;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+
+    box-shadow: 0 3px 10px rgba(113, 60, 86, 0.05);
+}
+
+/* DISPLAY WHEN NAVIGATION IS CLICKED */
+
+.information-panel:target {
+    display: block;
+}
+
+.information-panel h2 {
+    color: #ff8bc3;
+    margin-top: 0;
+}
+
+.information-panel p {
+    color: #ffabd5;
+    line-height: 1.7;
+}
+
+
+/* ================================
+   FOOTER
+   ================================ */
+
+footer {
+    grid-area: footer;
+    background-color: #ff8bc3;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+    border-top: 3px solid #E7A5BE;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+
+/* ================================
+   RESPONSIVE LAYOUT
+   ================================ */
+
+@media (max-width: 768px) {
+
+    body {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+    }
+
+    .site-header {
+        padding: 20px;
+    }
+
+    .site-header h1 {
+        font-size: 23px;
+    }
+
+    .sidebar {
+        padding: 20px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .sidebar li {
+        margin: 0;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .summary-cards-container {
+        gap: 15px;
+    }
+
+    .financial-card {
+        flex: 1 1 180px;
+    }
+
+    .financial-section {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .main-content h1 {
+        font-size: 23px;
+    }
+
+    .top-nav ul {
+        gap: 5px;
+    }
+
+    .top-nav a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .financial-card {
+        flex: 1 1 100%;
+    }
+
+    .financial-card .value {
+        font-size: 23px;
+    }
+
+    .expense-form {
+        padding: 15px;
+    }
+
+    .form-buttons button {
+        flex: 1 1 100%;
+    }
+}
+
+/* ================================
+   ASSIGNMENT 6.1 - ADDITIONAL RESPONSIVE RULES
+   ================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Top navigation: vertical layout */
+    .top-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .top-nav li {
+        width: 100%;
+    }
+
+    .top-nav a {
+        padding: 14px 10px;
+        font-size: 15px;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Sidebar: vertical menu above main content */
+    .sidebar ul {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .sidebar a {
+        padding: 14px 12px;
+    }
+
+    /* Summary cards: vertical stack */
+    .summary-cards-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .financial-card {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .top-nav a {
+        padding: 12px 10px;
+        font-size: 14px;
+    }
+
+    .financial-card {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+/* ================================
+   ASSIGNMENT 6.1 - TABLE & FORM RESPONSIVE
+   ================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Table: smaller text and padding, scrolls inside wrapper */
+    #expenses-table th,
+    #expenses-table td {
+        font-size: 13px;
+        padding: 10px 8px;
+    }
+
+    /* Form: fill the available width */
+    .expense-form {
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .form-group input {
+        padding: 14px 12px;
+    }
+
+    .form-buttons button {
+        flex: 1 1 100%;
+        padding: 14px 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    #expenses-table th,
+    #expenses-table td {
+        font-size: 12px;
+        padding: 8px 6px;
+    }
+}
+
+
+/* ================================
+   ASSIGNMENT 6.1 - INTERACTIVE EFFECTS
+   ================================ */
+
+/* Navigation links (header and sidebar) */
+.top-nav a,
+.sidebar a {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.top-nav a:hover,
+.sidebar a:hover {
+    transform: translateX(3px);
+}
+
+/* Financial summary cards */
+.financial-card:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+/* Form buttons */
+.form-buttons button:active {
+    transform: translateY(0);
+}
+
+/* Form input focus */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #ca0068;
+    box-shadow: 0 0 6px rgba(202, 0, 104, 0.4);
+}
