@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>General Journal Transaction Recording</h1>
+
+    <form id="journalForm" novalidate>
+        <p>
+            <label for="date">Date:</label><br>
+            <input type="date" id="date">
+            <span class="error-message" id="dateError"></span>
+        </p>
+        <p>
+            <label for="refNo">Ref. No.:</label><br>
+            <input type="text" id="refNo" placeholder="e.g. JV-001">
+            <span class="error-message" id="refNoError"></span>
+        </p>
+        <p>
+            <label for="description">Description:</label><br>
+            <input type="text" id="description" placeholder="Transaction description">
+            <span class="error-message" id="descriptionError"></span>
+        </p>
+        <p>
+            <label for="account">Account:</label><br>
+            <select id="account">
+                <option value="">-- Select Account --</option>
+            </select>
+            <span class="error-message" id="accountError"></span>
+        </p>
+        <p>
+            <label for="debit">Debit:</label><br>
+            <input type="number" id="debit" placeholder="0">
+            <span class="error-message" id="debitError"></span>
+        </p>
+        <p>
+            <label for="credit">Credit:</label><br>
+            <input type="number" id="credit" placeholder="0">
+            <span class="error-message" id="creditError"></span>
+        </p>
+        <button type="submit" id="addBtn">Add Transaction</button>
+        <button type="button" id="saveBtn">Save Journal (Dummy)</button>
+    </form>
+
+    <h2>Journal Entries</h2>
+    <table id="journalTable">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Ref. No.</th>
+                <th>Description</th>
+                <th>Account</th>
+                <th>Debit</th>
+                <th>Credit</th>
+            </tr>
+        </thead>
+        <tbody id="journalBody"></tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>
